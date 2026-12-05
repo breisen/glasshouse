@@ -155,6 +155,13 @@ var WAKE_REOPEN_MS = 4000;
 // again, and how long it stays closed: the times the reporter's script used.
 var WAKE11_REOPEN_MS = 4000;
 var WAKE11_CLOSED_MS = 2000;
+/*
+ * After a wake, how long Home is left hidden before it is opened again. On a C2 (webOS 11.2)
+ * closeByAppId only hides the view (WebAppMgr pauseApp, hideWindow, suspendWebPageAll, done about
+ * 250 ms later); sam keeps it running and opens the same page again, so hiding and showing is what
+ * brings the remote back. The 2 s of WAKE11_CLOSED_MS showed as a black flash there.
+ */
+var WAKE11_HIDDEN_MS = 350;
 // After the compositor restarted (lib/guidepatch), how long before the view is closed and opened again: the compositor is up by then.
 var COMPOSITOR_UP_MS = 8000;
 /*
@@ -4151,7 +4158,7 @@ function reopenAfterWake11() {
         launch(LG_HOME, null, function (res) {
           if (!res.ok) console.error('home: could not open Glasshouse Home again after the wake');
         });
-      }, WAKE11_CLOSED_MS);
+      }, WAKE11_HIDDEN_MS);
     });
   }, WAKE11_REOPEN_MS);
 }
